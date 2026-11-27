@@ -11,9 +11,9 @@
   "description": "Acompanhe seu tempo de estudo, questões e evolução.",
   "icons": [
     {
-      "src": "icon.svg?v=6",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "apple-touch-icon.png?v=7",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
