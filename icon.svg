@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#252f4d"/><stop offset="1" stop-color="#10131d"/></linearGradient>
- <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c6d2ff"/><stop offset="1" stop-color="#7894f5"/></linearGradient>
+ <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202633"/><stop offset="1" stop-color="#0c0e13"/></linearGradient>
+ <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce4f4"/></linearGradient>
 </defs>
-<rect width="192" height="192" rx="46" fill="url(#bg)"/>
-<rect x="7" y="7" width="178" height="178" rx="40" fill="none" stroke="#7186c7" stroke-opacity=".35" stroke-width="2"/>
-<path d="M47 132V60h53c28 0 45 13 45 36 0 18-10 30-27 35l29 30h-35l-25-27H77v27H47zm30-50v27h22c11 0 17-5 17-14s-6-13-17-13H77z" fill="url(#mark)"/>
-<path d="M47 148h98" stroke="#65d5a1" stroke-width="7" stroke-linecap="round"/>
+<rect width="192" height="192" rx="43" fill="url(#tile)"/>
+<rect x="7" y="7" width="178" height="178" rx="37" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="2"/>
+<path d="M96 145c-17-13-34-18-55-17V57c22-2 40 4 55 18 15-14 33-20 55-18v71c-21-1-38 4-55 17Z" fill="url(#page)" />
+<path d="M96 76v69" fill="none" stroke="#9aa8bf" stroke-width="4" stroke-linecap="round"/>
+<path d="M55 78c12 0 23 4 31 11M55 96c12 0 23 4 31 11M137 78c-12 0-23 4-31 11M137 96c-12 0-23 4-31 11" fill="none" stroke="#9aa8bf" stroke-width="4" stroke-linecap="round"/>
+<path d="m72 125 15 12 33-39" fill="none" stroke="#42c995" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 154h96" stroke="#42c995" stroke-width="6" stroke-linecap="round" opacity=".9"/>
 </svg>
