@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9bcff"/><stop offset="1" stop-color="#687fe0"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="#11141d"/><rect x="8" y="8" width="112" height="112" rx="25" fill="url(#g)"/><path d="M35 91V37h25c18 0 29 9 29 25S78 87 60 87H51v4H35zm16-18h9c8 0 13-4 13-11s-5-11-13-11h-9v22z" fill="#111522"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#252f4d"/><stop offset="1" stop-color="#10131d"/></linearGradient>
+ <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c6d2ff"/><stop offset="1" stop-color="#7894f5"/></linearGradient>
+</defs>
+<rect width="192" height="192" rx="46" fill="url(#bg)"/>
+<rect x="7" y="7" width="178" height="178" rx="40" fill="none" stroke="#7186c7" stroke-opacity=".35" stroke-width="2"/>
+<path d="M47 132V60h53c28 0 45 13 45 36 0 18-10 30-27 35l29 30h-35l-25-27H77v27H47zm30-50v27h22c11 0 17-5 17-14s-6-13-17-13H77z" fill="url(#mark)"/>
+<path d="M47 148h98" stroke="#65d5a1" stroke-width="7" stroke-linecap="round"/>
+</svg>
