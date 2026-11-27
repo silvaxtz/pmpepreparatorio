@@ -6,12 +6,12 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0c0d11",
-  "theme_color": "#101116",
+  "theme_color": "#0c0d11",
   "lang": "pt-BR",
   "description": "Acompanhe seu tempo de estudo, questões e evolução.",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "icon.svg?v=3",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
