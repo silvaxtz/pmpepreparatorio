@@ -36,7 +36,11 @@ function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+M
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function minsText(m){const totalSeconds=Math.max(0,Math.round(Number(m||0)*60));const h=Math.floor(totalSeconds/3600),min=Math.floor(totalSeconds%3600/60),sec=totalSeconds%60;return h+'h '+String(min).padStart(2,'0')+'m'+(sec?' '+String(sec).padStart(2,'0')+'s':'')}
 function fillSelect(id){$(id).innerHTML=SUBJECTS.map(s=>'<option>'+s+'</option>').join('')}
-['timerSubject','studySubject','qSubject'].forEach(fillSelect);\n$('studyHours').innerHTML=Array.from({length:24},(_,i)=>'<option value="'+i+'">'+String(i).padStart(2,'0')+'</option>').join('');\n$('studyMinutes').innerHTML=Array.from({length:60},(_,i)=>'<option value="'+i+'">'+String(i).padStart(2,'0')+'</option>').join('');\n$('studySeconds').innerHTML=Array.from({length:60},(_,i)=>'<option value="'+i+'">'+String(i).padStart(2,'0')+'</option>').join('');\n$('studyHours').value='1';$('studyMinutes').value='30';$('studySeconds').value='0';
+['timerSubject','studySubject','qSubject'].forEach(fillSelect);
+$('studyHours').innerHTML=Array.from({length:24},(_,i)=>'<option value="'+i+'">'+String(i).padStart(2,'0')+'</option>').join('');
+$('studyMinutes').innerHTML=Array.from({length:60},(_,i)=>'<option value="'+i+'">'+String(i).padStart(2,'0')+'</option>').join('');
+$('studySeconds').innerHTML=Array.from({length:60},(_,i)=>'<option value="'+i+'">'+String(i).padStart(2,'0')+'</option>').join('');
+$('studyHours').value='1';$('studyMinutes').value='30';$('studySeconds').value='0';
 ['studyDate','qDate'].forEach(id=>$(id).value=today());
 $('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
 function inPeriod(date,p){const d=new Date(date+'T12:00:00'),now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate());if(p==='all')return true;if(p==='today')return date===today();if(p==='yesterday'){start.setDate(start.getDate()-1);return date===start.toLocaleDateString('en-CA')}if(p==='week'){start.setDate(start.getDate()-((start.getDay()+6)%7));return d>=start}if(p==='month')return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();if(p==='year')return d.getFullYear()===now.getFullYear();return true}
