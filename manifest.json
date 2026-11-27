@@ -1,11 +1,14 @@
 {
-  "name": "Aprenda Fácil — PMPE AOCP 2027",
-  "short_name": "Aprenda Fácil",
+  "name": "Ritmo — Controle de Estudos",
+  "short_name": "Ritmo",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0e0c",
-  "theme_color": "#101410",
+  "orientation": "portrait",
+  "background_color": "#0c0d11",
+  "theme_color": "#101116",
   "lang": "pt-BR",
+  "description": "Acompanhe seu tempo de estudo, questões e evolução.",
   "icons": [
     {
       "src": "icon.svg",
