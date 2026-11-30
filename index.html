@@ -149,6 +149,12 @@ button:disabled{opacity:.5}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Ajuste do texto central do gráfico: evita que o total ultrapasse o miolo do círculo */
+.donut-center{padding:0 8px;overflow:hidden}
+.donut-center b{font-size:clamp(13px,1.7vw,17px);line-height:1.2;letter-spacing:-.65px;white-space:nowrap;max-width:100%;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.donut-center{padding:0 7px}.donut-center b{font-size:14px;letter-spacing:-.55px}}
+@media(max-width:380px){.donut-center b{font-size:12px;letter-spacing:-.45px}}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="icon.svg?v=5" alt="Ritmo"></div><div><h1>Ritmo</h1><small>Seu progresso, no seu ritmo.</small></div></div><div class="top-actions"><span class="pill" id="todayLabel">PMPE • Estudos</span><button class="top-menu-btn" id="moreToggle" aria-label="Abrir menu" aria-expanded="false">⋮</button></div></header>
