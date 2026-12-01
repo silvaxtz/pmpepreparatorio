@@ -204,40 +204,54 @@ button:disabled{opacity:.5}
 @media(max-width:380px){.welcome-features{gap:6px}.welcome-feature{padding:11px 8px}.welcome-feature b{font-size:11px}.welcome-feature small{font-size:9px}}
 @media(min-width:760px){#profileGate{padding-top:36px;padding-bottom:36px}.auth-shell{width:min(100%,470px)}.welcome-hero{padding-top:28px;padding-bottom:23px}}
 @media(min-width:760px){.auth-shell{width:min(100%,470px)}.welcome-hero{padding-top:28px;padding-bottom:23px}}
+
+/* Tela de entrada compacta e rolagem natural no Safari/iPhone */
+#profileGate{position:fixed;inset:0;z-index:1000;display:block;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,rgba(66,100,170,.18),transparent 52%),#090c12}
+#profileGate.hidden{display:none}
+.auth-shell{width:min(100%,470px);margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.auth-brand{margin:0 0 20px;gap:12px}.auth-brand .logo{width:48px;height:48px}.auth-brand h1{font-size:24px}.auth-brand p{font-size:12px}
+.auth-card{padding:clamp(18px,4vw,24px);border-radius:22px;background:linear-gradient(155deg,#151f2e,#101722);border:1px solid #30415a;box-shadow:0 18px 55px #0003}
+.auth-heading{margin-bottom:17px}.auth-eyebrow{font-size:10px;letter-spacing:.15em;font-weight:800;color:#a9c0ff}.auth-card h2{font-size:clamp(22px,5vw,27px);letter-spacing:-.8px;margin:7px 0 5px}.auth-intro{font-size:13px;color:#aab8cc;line-height:1.45;margin:0}
+.profile-cards{display:grid;gap:9px;margin:0 0 15px;max-height:min(34vh,260px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.profile-choice{width:100%;display:flex;align-items:center;gap:12px;padding:13px;text-align:left;border-radius:15px;border:1px solid #30415a;background:#111b29;color:#eff4fc;min-height:68px}
+.profile-choice.selected{border-color:#9bb5ff;background:#1a2940;box-shadow:inset 0 0 0 1px #9bb5ff33}
+.profile-avatar{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;background:#293e5d;color:#dce7ff;font-size:18px;font-weight:800}
+.profile-choice-copy{min-width:0;flex:1}.profile-choice-copy strong{display:block;font-size:14px}.profile-choice-copy small{display:block;color:#9eacc1;font-size:11px;margin-top:2px}.profile-check{color:#a9c0ff;font-size:18px}
+.auth-card .field{margin-bottom:12px}.auth-card .field input,.auth-card .field select{min-height:47px}
+.auth-actions{display:flex;justify-content:center;margin-top:14px}.auth-add,.auth-back{background:transparent;color:#b8c9e8;font-size:13px;font-weight:700;padding:9px 12px}.auth-add span{font-size:17px;margin-right:4px}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.auth-foot{font-size:10px;color:#8493a9;line-height:1.45;text-align:center;margin:13px auto 0;max-width:360px}
+#profileGate .auth-error{min-height:0;margin:0 0 10px}
+@media(max-height:740px){#profileGate{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}.auth-brand{margin-bottom:12px}.auth-card{padding:17px}.auth-heading{margin-bottom:12px}.profile-cards{max-height:25vh}.auth-foot{margin-top:8px}}
+@media(max-width:380px){#profileGate{padding-left:12px;padding-right:12px}.profile-choice{padding:11px;min-height:62px}}
 </style></head>
 <body>
 <div id="profileGate">
  <div class="auth-shell">
-  <div class="auth-brand"><div class="logo"><img src="icon.svg?v=5" alt="Ritmo"></div><div><h1>Ritmo</h1><p>Seu progresso, no seu ritmo.</p></div></div>
-  <section class="welcome-hero"><span class="welcome-kicker">UM DIA DE CADA VEZ</span><h2>Seu futuro começa aqui.</h2><p>A constância de hoje constrói a conquista de amanhã. Organize seus estudos, acompanhe sua evolução e siga no seu ritmo.</p><div class="welcome-features"><div class="welcome-feature"><span class="welcome-feature-icon">◷</span><b>Controle seu tempo</b><small>Registre cada sessão de estudo.</small></div><div class="welcome-feature"><span class="welcome-feature-icon">↗</span><b>Veja sua evolução</b><small>Acompanhe horas, acertos e erros.</small></div><div class="welcome-feature"><span class="welcome-feature-icon">◎</span><b>Foco no objetivo</b><small>Organize matérias e concursos.</small></div></div><button type="button" class="welcome-cta" id="welcomeStartBtn">Começar agora <span aria-hidden="true">→</span></button></section>
+  <header class="auth-brand"><div class="logo"><img src="icon.svg?v=5" alt="Ritmo"></div><div><h1>Ritmo</h1><p>Seu progresso, no seu ritmo.</p></div></header>
   <section class="auth-card">
-   <h2 id="authTitle">Bem-vindo ao Ritmo</h2>
-   <p class="auth-intro" id="authIntro">Crie seu perfil local e organize sua preparação para o concurso.</p>
-   <div class="auth-tabs"><button type="button" id="showLoginTab">Entrar</button><button type="button" id="showCreateTab">Criar perfil</button></div>
+   <div class="auth-heading"><span class="auth-eyebrow">BEM-VINDO DE VOLTA</span><h2 id="authTitle">Quem vai estudar hoje?</h2><p class="auth-intro" id="authIntro">Escolha seu perfil para continuar de onde parou.</p></div>
+   <div id="profileCards" class="profile-cards" aria-label="Perfis salvos neste aparelho"></div>
    <form id="localLoginForm" class="hidden">
-    <div class="field"><label for="loginProfile">Perfil</label><select id="loginProfile" required></select></div>
+    <select id="loginProfile" class="visually-hidden" aria-label="Perfil selecionado" required></select>
     <div class="field"><label for="loginPin">PIN de acesso</label><input id="loginPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Digite seu PIN" required autocomplete="current-password"></div>
     <div class="auth-error" id="loginError"></div>
-    <button class="btn full" type="submit">Entrar no Ritmo</button>
-    <p class="auth-foot">Esqueceu o PIN? Como o perfil é local e não existe conta online, será necessário recuperar os dados por um backup.</p>
+    <button class="btn full" type="submit">Entrar no Ritmo <span aria-hidden="true">→</span></button>
    </form>
    <form id="localCreateForm" class="hidden">
     <div class="field"><label for="newProfileName">Como podemos chamar você?</label><input id="newProfileName" maxlength="32" placeholder="Seu nome" autocomplete="name" required></div>
     <div class="field"><label for="newProfileContest">Qual concurso você vai estudar?</label><select id="newProfileContest" required>
-      <option value="pmpe_soldado">PMPE • Soldado 2026</option>
-      <option value="pmal_soldado">PMAL • Soldado 2026</option>
-      <option value="pmpb_cfo">PMPB • Oficial (CFO 2027)</option>
-      <option value="pmpb_soldado">PMPB • Soldado (previsto)</option>
-      <option value="other">Outro concurso</option>
+      <option value="pmpe_soldado">PMPE • Soldado 2026</option><option value="pmal_soldado">PMAL • Soldado 2026</option><option value="pmpb_cfo">PMPB • Oficial (CFO 2027)</option><option value="pmpb_soldado">PMPB • Soldado (previsto)</option><option value="other">Outro concurso</option>
      </select></div>
-    <div class="auth-profile-hint" id="contestHint">Seu perfil terá matérias organizadas para o concurso escolhido. Você poderá criar outros perfis depois.</div>
+    <div class="auth-profile-hint" id="contestHint">Seu perfil terá matérias organizadas para o concurso escolhido.</div>
     <div class="field"><label for="newProfilePin">Crie um PIN de 4 a 8 números</label><input id="newProfilePin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Crie seu PIN" required autocomplete="new-password"></div>
     <div class="field"><label for="confirmProfilePin">Confirme seu PIN</label><input id="confirmProfilePin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Repita seu PIN" required autocomplete="new-password"></div>
     <div class="auth-error" id="createError"></div>
     <button class="btn full" type="submit">Criar meu perfil</button>
    </form>
+   <div class="auth-actions"><button type="button" class="auth-add" id="showCreateTab"><span aria-hidden="true">＋</span> Adicionar perfil</button><button type="button" class="auth-back hidden" id="showLoginTab">Voltar aos perfis</button></div>
   </section>
-  <p class="auth-foot">Seus perfis e estudos ficam armazenados neste dispositivo. O PIN é um bloqueio local, não uma conta online; os dados não são criptografados. Faça backups antes de trocar de aparelho ou limpar os dados do navegador.</p>
+  <p class="auth-foot">Seus perfis e estudos ficam armazenados somente neste aparelho.</p>
  </div>
 </div>
 <main class="app">
@@ -290,10 +304,11 @@ function refreshSubjectSelects(){['timerSubject','studySubject','qSubject'].forE
 function updateProfileHeader(){const short={pmpe_soldado:'PMPE',pmal_soldado:'PMAL',pmpb_cfo:'PMPB CFO',pmpb_soldado:'PMPB',other:'Concursos'}[activeProfile?.contest]||'Ritmo';$('todayLabel').textContent=activeProfile?activeProfile.name+' • '+short:'Ritmo'}
 function setActiveProfile(profile){activeProfile=profile;localStorage.setItem(ACTIVE_PROFILE_KEY,profile.id);db=load();SUBJECTS=subjectsFor(profile);refreshSubjectSelects();updateProfileHeader();$('profileGate').classList.add('hidden');if(db.timer&&!db.timer.paused&&!tick)tick=setInterval(renderTimer,1000);render()}
 async function hashPin(pin,id){if(!crypto.subtle)throw new Error('Este navegador não oferece armazenamento seguro para o PIN. Atualize o navegador e tente novamente.');const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+':'+pin));return Array.from(new Uint8Array(bytes)).map(x=>x.toString(16).padStart(2,'0')).join('')}
-function populateProfilePicker(){const el=$('loginProfile');el.innerHTML=profiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' — '+esc(({pmpe_soldado:'PMPE',pmal_soldado:'PMAL',pmpb_cfo:'PMPB CFO',pmpb_soldado:'PMPB Soldado',other:'Outro'})[p.contest]||'Concurso')+'</option>').join('');$('showLoginTab').classList.toggle('hidden',!profiles.length);$('localLoginForm').classList.toggle('hidden',!profiles.length)}
-function showGate(mode){$('profileGate').classList.remove('hidden');populateProfilePicker();const create=mode==='create'||!profiles.length;$('localCreateForm').classList.toggle('hidden',!create);$('localLoginForm').classList.toggle('hidden',create||!profiles.length);$('showCreateTab').classList.toggle('active',create);$('showLoginTab').classList.toggle('active',!create);$('authTitle').textContent=create?(profiles.length?'Adicionar perfil':'Bem-vindo ao Ritmo'):'Acesse seu perfil';$('authIntro').textContent=create?'Crie um perfil local e escolha o concurso que deseja estudar.':'Entre no perfil salvo neste dispositivo para continuar seus estudos.';$('loginError').textContent='';$('createError').textContent=''}
+function populateProfilePicker(){const el=$('loginProfile'),cards=$('profileCards'),labels={pmpe_soldado:'PMPE • Soldado',pmal_soldado:'PMAL • Soldado',pmpb_cfo:'PMPB • Oficial',pmpb_soldado:'PMPB • Soldado',other:'Outro concurso'};const selected=el.value||profiles[0]?.id||'';el.innerHTML=profiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' — '+esc(labels[p.contest]||'Concurso')+'</option>').join('');if(profiles.some(p=>p.id===selected))el.value=selected;cards.innerHTML=profiles.map(p=>'<button type="button" class="profile-choice'+(p.id===el.value?' selected':'')+'" data-profile="'+esc(p.id)+'" aria-pressed="'+(p.id===el.value)+'"><span class="profile-avatar">'+esc((p.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="profile-choice-copy"><strong>'+esc(p.name)+'</strong><small>'+esc(labels[p.contest]||'Concurso')+'</small></span><span class="profile-check">'+(p.id===el.value?'✓':'›')+'</span></button>').join('');$('profileCards').classList.toggle('hidden',!profiles.length);$('showLoginTab').classList.toggle('hidden',!profiles.length);$('localLoginForm').classList.toggle('hidden',!profiles.length)}
+$('profileCards').addEventListener('click',e=>{const b=e.target.closest('[data-profile]');if(!b)return;$('loginProfile').value=b.dataset.profile;populateProfilePicker();$('loginPin').focus({preventScroll:true})});
+function showGate(mode){$('profileGate').classList.remove('hidden');populateProfilePicker();const create=mode==='create'||!profiles.length;$('localCreateForm').classList.toggle('hidden',!create);$('localLoginForm').classList.toggle('hidden',create||!profiles.length);$('profileCards').classList.toggle('hidden',create||!profiles.length);$('showCreateTab').classList.toggle('hidden',create);$('showLoginTab').classList.toggle('hidden',!create||!profiles.length);$('authTitle').textContent=create?(profiles.length?'Criar outro perfil':'Vamos começar?'):'Quem vai estudar hoje?';$('authIntro').textContent=create?'Adicione uma pessoa e escolha o concurso dela.':'Escolha seu perfil para continuar de onde parou.';$('loginError').textContent='';$('createError').textContent='';if(!create)populateProfilePicker()}
 function persistProfiles(){localStorage.setItem(PROFILE_LIST_KEY,JSON.stringify(profiles))}
-$('welcomeStartBtn').addEventListener('click',()=>{const card=$('profileGate').querySelector('.auth-card');card.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{const target=profiles.length?$('loginProfile'):$('newProfileName');if(target)target.focus({preventScroll:true})},250)});
+
 $('showLoginTab').addEventListener('click',()=>showGate('login'));
 $('showCreateTab').addEventListener('click',()=>showGate('create'));
 $('newProfileContest').addEventListener('change',e=>{const hints={pmpe_soldado:'PMPE Soldado: 6 disciplinas do edital AOCP.',pmal_soldado:'PMAL Soldado: matérias organizadas conforme o edital Cebraspe. Confira eventuais suspensões e retificações.',pmpb_cfo:'PMPB CFO 2027: preparação organizada pelas áreas do ENEM 2026.',pmpb_soldado:'PMPB Soldado: concurso previsto; matérias serão ajustadas quando sair o edital.',other:'Perfil genérico: você poderá usar matérias gerais e personalizar depois.'};$('contestHint').textContent=hints[e.target.value]||''});
