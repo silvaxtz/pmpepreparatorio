@@ -32,8 +32,7 @@ h2{font-size:17px;font-weight:750;letter-spacing:-.45px;margin-bottom:16px}
 .sub,.note{color:var(--muted)}
 .period-select,.periods button{background:#111925;border-color:#2c394e;color:#c3cde0;border-radius:11px}
 .period-select{min-height:44px}.periods button{padding:9px 12px}
-.periods button.active{background:#202d47;color:#dce6ff;border-color:#536b9d}
-.donut-wrap{gap:20px}.donut{width:176px;height:176px}.donut:after{background:var(--panel)}
+.periods button.active{background:#202d47;color:#dce6ff;border-color:#536b9d}.donut-wrap{gap:20px}.donut{width:176px;height:176px}.donut:after{background:var(--panel)}
 .legend{gap:11px}.legend div{font-size:12px;color:#c3cddd}
 .barlist{gap:14px}.track{height:8px;background:#293448}.fill{background:linear-gradient(90deg,#6d8fff,#a2b6ff)}
 .btn{min-height:44px;padding:11px 16px;border-radius:12px;background:#dce5ff;color:#111a2b;font-weight:750;box-shadow:none;transition:filter .15s,transform .15s}
@@ -67,8 +66,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
  --bg:#090c12;--panel:#111722;--panel2:#172130;--line:#263449;
  --text:#f4f7fc;--muted:#9aa9bd;--blue:#9bb5ff;--green:#45d6a0;
  --red:#ff8290;--yellow:#f3c66b;--radius:20px;
-}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
+}html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{background:radial-gradient(ellipse at 50% -28%,rgba(66,100,170,.19),transparent 58%),var(--bg);color:var(--text);font-feature-settings:"ss01" on}
 .app{max-width:1180px;padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 .top{padding-top:calc(15px + env(safe-area-inset-top));padding-bottom:15px;background:rgba(9,12,18,.92);border-bottom:1px solid rgba(130,157,202,.16)}
@@ -102,8 +100,7 @@ h2{font-size:18px;font-weight:760;letter-spacing:-.55px;margin:0 0 17px}
 .btn.secondary,.iconbtn{background:#202d40;color:#e0e9f7;border:1px solid #354a67}
 .btn.danger{background:#3a222d;color:#ffbdc5;border:1px solid #69414d}
 .field{gap:7px;margin-bottom:15px}.field label{font-size:12px;color:#c0ccdc;font-weight:700}
-.field input,.field select,.field textarea{min-height:47px;padding:12px 14px;background:#0c131e;border:1px solid #30415a;border-radius:12px;color:#f2f6fc}
-.field textarea{min-height:100px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#9bb5ff;box-shadow:0 0 0 3px #9bb5ff22;outline:none}
+.field input,.field select,.field textarea{min-height:47px;padding:12px 14px;background:#0c131e;border:1px solid #30415a;border-radius:12px;color:#f2f6fc}.field textarea{min-height:100px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#9bb5ff;box-shadow:0 0 0 3px #9bb5ff22;outline:none}
 .timer{background:radial-gradient(ellipse at 50% 0%,#233958 0%,#172438 52%,#121c2b 100%);border-color:#3b5579;padding:30px}
 .clock{font-size:clamp(50px,9vw,78px);letter-spacing:-3.5px}
 .pill{background:#21314a;color:#dce7ff;border:1px solid #354d70}
@@ -137,8 +134,7 @@ button:disabled{opacity:.5}
  .legend{width:100%;min-width:0}
  .barline{grid-template-columns:88px minmax(0,1fr) 42px;gap:8px;font-size:11px}
  .formgrid{grid-template-columns:1fr 1fr}.durationgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
- .durationgrid .field label{font-size:11px}.field input,.field select,.field textarea{min-height:46px}
- .timer{padding:22px 16px}.clock{font-size:clamp(46px,12vw,62px)}
+ .durationgrid .field label{font-size:11px}.field input,.field select,.field textarea{min-height:46px} .timer{padding:22px 16px}.clock{font-size:clamp(46px,12vw,62px)}
  .item{align-items:flex-start;gap:8px}.item-actions{flex-wrap:wrap;justify-content:flex-end}
  .more-drawer{width:min(88vw,360px)}
 }
@@ -155,6 +151,11 @@ button:disabled{opacity:.5}
 .donut-center b{font-size:clamp(13px,1.7vw,17px);line-height:1.2;letter-spacing:-.65px;white-space:nowrap;max-width:100%;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.donut-center{padding:0 7px}.donut-center b{font-size:14px;letter-spacing:-.55px}}
 @media(max-width:380px){.donut-center b{font-size:12px;letter-spacing:-.45px}}
+
+/* Corrige a quebra das durações na legenda do gráfico em telas estreitas */
+.legend div{align-items:center}
+.legend div>span{min-width:0}
+.legend div>b{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="icon.svg?v=5" alt="Ritmo"></div><div><h1>Ritmo</h1><small>Seu progresso, no seu ritmo.</small></div></div><div class="top-actions"><span class="pill" id="todayLabel">PMPE • Estudos</span><button class="top-menu-btn" id="moreToggle" aria-label="Abrir menu" aria-expanded="false">⋮</button></div></header>
@@ -172,8 +173,7 @@ button:disabled{opacity:.5}
 <section class="view" id="performance">
 <div class="row" style="margin-bottom:12px"><h2 style="margin:0">Desempenho</h2><span class="pill">Questões e acertos</span></div>
 <div class="periods" id="performancePeriods"><button class="active" data-p="week">Semana</button><button data-p="day">Dia</button><button data-p="month">Mês</button><button data-p="year">Ano</button><button data-p="all">Tudo</button></div>
-<div class="grid stats">
-<article class="card"><div class="label">Aproveitamento</div><div class="big" id="perfAccuracy">—</div><div class="sub">percentual de acertos</div></article>
+<div class="grid stats"><article class="card"><div class="label">Aproveitamento</div><div class="big" id="perfAccuracy">—</div><div class="sub">percentual de acertos</div></article>
 <article class="card"><div class="label">Questões</div><div class="big" id="perfTotal">0</div><div class="sub">respondidas</div></article>
 <article class="card"><div class="label">Acertos</div><div class="big" id="perfHits">0</div><div class="sub">respostas corretas</div></article>
 <article class="card"><div class="label">Erros</div><div class="big" id="perfWrong">0</div><div class="sub">respostas incorretas</div></article></div>
@@ -207,8 +207,7 @@ function filtered(p){return{studies:db.studies.filter(x=>inPeriod(x.date,p)),que
 function totals(p){const f=filtered(p),minutes=f.studies.reduce((a,x)=>a+x.minutes,0),total=f.questions.reduce((a,x)=>a+x.total,0),wrong=f.questions.reduce((a,x)=>a+x.wrong,0);return{...f,minutes,total,wrong,hits:total-wrong,accuracy:total?Math.round((total-wrong)/total*100):0,days:new Set(f.studies.map(x=>x.date)).size}}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2300)}
 function setView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));render()}
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setView(b.dataset.view)});
-function closeMoreMenu(){$('moreMenu').classList.remove('open');$('drawerBackdrop').classList.add('hidden');$('moreToggle').setAttribute('aria-expanded','false')} $('moreToggle').addEventListener('click',()=>{const open=!$('moreMenu').classList.contains('open');$('moreMenu').classList.toggle('open',open);$('drawerBackdrop').classList.toggle('hidden',!open);$('moreToggle').setAttribute('aria-expanded',String(open))});$('drawerClose').addEventListener('click',closeMoreMenu);$('drawerBackdrop').addEventListener('click',closeMoreMenu);$('moreMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b){setView(b.dataset.view);closeMoreMenu()}});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setView(b.dataset.view)});function closeMoreMenu(){$('moreMenu').classList.remove('open');$('drawerBackdrop').classList.add('hidden');$('moreToggle').setAttribute('aria-expanded','false')} $('moreToggle').addEventListener('click',()=>{const open=!$('moreMenu').classList.contains('open');$('moreMenu').classList.toggle('open',open);$('drawerBackdrop').classList.toggle('hidden',!open);$('moreToggle').setAttribute('aria-expanded',String(open))});$('drawerClose').addEventListener('click',closeMoreMenu);$('drawerBackdrop').addEventListener('click',closeMoreMenu);$('moreMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b){setView(b.dataset.view);closeMoreMenu()}});
 $('periods').addEventListener('change',e=>{period=e.target.value;render()});
 $('reportPeriods').addEventListener('click',e=>{const b=e.target.closest('button[data-period]');if(!b)return;reportPeriod=b.dataset.period;document.querySelectorAll('#reportPeriods button').forEach(x=>x.classList.toggle('active',x===b));renderReports()});
 $('performancePeriods').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;performancePeriod=b.dataset.p;document.querySelectorAll('#performancePeriods button').forEach(x=>x.classList.toggle('active',x===b));renderPerformance()});
@@ -242,8 +241,7 @@ if('serviceWorker'in navigator){
   let refreshing=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(refreshing)return;
-    refreshing=true;
-    window.location.reload();
+    refreshing=true;    window.location.reload();
   });
   window.addEventListener('load',async()=>{
     try{
