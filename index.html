@@ -212,7 +212,7 @@ button:disabled{opacity:.5}
 .auth-brand{margin:0 0 20px;gap:12px}.auth-brand .logo{width:48px;height:48px}.auth-brand h1{font-size:24px}.auth-brand p{font-size:12px}
 .auth-card{padding:clamp(18px,4vw,24px);border-radius:22px;background:linear-gradient(155deg,#151f2e,#101722);border:1px solid #30415a;box-shadow:0 18px 55px #0003}
 .auth-heading{margin-bottom:17px}.auth-eyebrow{font-size:10px;letter-spacing:.15em;font-weight:800;color:#a9c0ff}.auth-card h2{font-size:clamp(22px,5vw,27px);letter-spacing:-.8px;margin:7px 0 5px}.auth-intro{font-size:13px;color:#aab8cc;line-height:1.45;margin:0}
-.profile-cards{display:grid;gap:9px;margin:0 0 15px;max-height:min(34vh,260px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.profile-cards{display:grid;gap:9px;margin:0 0 15px}
 .profile-choice{width:100%;display:flex;align-items:center;gap:12px;padding:13px;text-align:left;border-radius:15px;border:1px solid #30415a;background:#111b29;color:#eff4fc;min-height:68px}
 .profile-choice.selected{border-color:#9bb5ff;background:#1a2940;box-shadow:inset 0 0 0 1px #9bb5ff33}
 .profile-avatar{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;background:#293e5d;color:#dce7ff;font-size:18px;font-weight:800}
@@ -222,7 +222,7 @@ button:disabled{opacity:.5}
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .auth-foot{font-size:10px;color:#8493a9;line-height:1.45;text-align:center;margin:13px auto 0;max-width:360px}
 #profileGate .auth-error{min-height:0;margin:0 0 10px}
-@media(max-height:740px){#profileGate{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}.auth-brand{margin-bottom:12px}.auth-card{padding:17px}.auth-heading{margin-bottom:12px}.profile-cards{max-height:25vh}.auth-foot{margin-top:8px}}
+@media(max-height:740px){#profileGate{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}.auth-brand{margin-bottom:12px}.auth-card{padding:17px}.auth-heading{margin-bottom:12px}.profile-cards{max-height:none}.auth-foot{margin-top:8px}}
 @media(max-width:380px){#profileGate{padding-left:12px;padding-right:12px}.profile-choice{padding:11px;min-height:62px}}
 </style></head>
 <body>
@@ -358,7 +358,7 @@ $('timerFinish').onclick=()=>{let m=Math.max(1,Math.round(timerElapsed()/60));db
 $('historyList').addEventListener('click',e=>{let del=e.target.closest('[data-delete]'),edit=e.target.closest('[data-edit]');if(del){let arr=del.dataset.kind==='study'?db.studies:db.questions;let i=arr.findIndex(x=>x.id===del.dataset.delete);if(i>=0&&confirm('Excluir este registro?')){arr.splice(i,1);save();render()}}if(edit){let arr=edit.dataset.kind==='study'?db.studies:db.questions,x=arr.find(y=>y.id===edit.dataset.edit);if(!x)return;let date=prompt('Data (AAAA-MM-DD)',x.date);if(date===null)return;let topic=prompt('Assunto',x.topic);if(topic===null)return;x.date=date;x.topic=topic;if(x.kind==='question'||edit.dataset.kind==='question'){let total=prompt('Total de questões',x.total);if(total===null)return;let wrong=prompt('Quantidade de erros',x.wrong);if(wrong===null)return;x.total=Number(total);x.wrong=Number(wrong)}else{let m=prompt('Tempo em minutos',x.minutes);if(m===null)return;x.minutes=Number(m)}save();render();toast('Registro atualizado')}})
 $('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ritmo-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
 $('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.studies)||!Array.isArray(x.questions))throw Error();if(confirm('Substituir os dados atuais pelo backup?')){db={studies:x.studies,questions:x.questions,timer:x.timer||null};save();render();toast('Backup importado!')}}catch{toast('Arquivo de backup inválido.')}e.target.value=''};
-if(activeProfile){SUBJECTS=subjectsFor(activeProfile);refreshSubjectSelects();updateProfileHeader();if(db.timer&&!db.timer.paused)tick=setInterval(renderTimer,1000)}else{showGate('create')}
+if(activeProfile){SUBJECTS=subjectsFor(activeProfile);refreshSubjectSelects();updateProfileHeader();if(db.timer&&!db.timer.paused)tick=setInterval(renderTimer,1000)}else{showGate(profiles.length?'login':'create')}
 if('serviceWorker'in navigator){
   let refreshing=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
