@@ -32,8 +32,7 @@ h2{font-size:17px;font-weight:750;letter-spacing:-.45px;margin-bottom:16px}
 .sub,.note{color:var(--muted)}
 .period-select,.periods button{background:#111925;border-color:#2c394e;color:#c3cde0;border-radius:11px}
 .period-select{min-height:44px}.periods button{padding:9px 12px}
-.periods button.active{background:#202d47;color:#dce6ff;border-color:#536b9d}.donut-wrap{gap:20px}.donut{width:176px;height:176px}.donut:after{background:var(--panel)}
-.legend{gap:11px}.legend div{font-size:12px;color:#c3cddd}
+.periods button.active{background:#202d47;color:#dce6ff;border-color:#536b9d}.donut-wrap{gap:20px}.donut{width:176px;height:176px}.donut:after{background:var(--panel)}.legend{gap:11px}.legend div{font-size:12px;color:#c3cddd}
 .barlist{gap:14px}.track{height:8px;background:#293448}.fill{background:linear-gradient(90deg,#6d8fff,#a2b6ff)}
 .btn{min-height:44px;padding:11px 16px;border-radius:12px;background:#dce5ff;color:#111a2b;font-weight:750;box-shadow:none;transition:filter .15s,transform .15s}
 .btn.secondary,.iconbtn{background:#202b3d;color:#dbe4f5;border:1px solid #34445e;box-shadow:none}
@@ -67,8 +66,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
  --text:#f4f7fc;--muted:#9aa9bd;--blue:#9bb5ff;--green:#45d6a0;
  --red:#ff8290;--yellow:#f3c66b;--radius:20px;
 }html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{background:radial-gradient(ellipse at 50% -28%,rgba(66,100,170,.19),transparent 58%),var(--bg);color:var(--text);font-feature-settings:"ss01" on}
-.app{max-width:1180px;padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+body{background:radial-gradient(ellipse at 50% -28%,rgba(66,100,170,.19),transparent 58%),var(--bg);color:var(--text);font-feature-settings:"ss01" on}.app{max-width:1180px;padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 .top{padding-top:calc(15px + env(safe-area-inset-top));padding-bottom:15px;background:rgba(9,12,18,.92);border-bottom:1px solid rgba(130,157,202,.16)}
 .brand{gap:14px}.logo{width:54px;height:54px;border-radius:17px;background:#172238;border:1px solid #354b70}
 .brand h1{font-size:25px;letter-spacing:-1.1px}.brand small{font-size:13px}
@@ -102,8 +100,7 @@ h2{font-size:18px;font-weight:760;letter-spacing:-.55px;margin:0 0 17px}
 .field{gap:7px;margin-bottom:15px}.field label{font-size:12px;color:#c0ccdc;font-weight:700}
 .field input,.field select,.field textarea{min-height:47px;padding:12px 14px;background:#0c131e;border:1px solid #30415a;border-radius:12px;color:#f2f6fc}.field textarea{min-height:100px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#9bb5ff;box-shadow:0 0 0 3px #9bb5ff22;outline:none}
 .timer{background:radial-gradient(ellipse at 50% 0%,#233958 0%,#172438 52%,#121c2b 100%);border-color:#3b5579;padding:30px}
-.clock{font-size:clamp(50px,9vw,78px);letter-spacing:-3.5px}
-.pill{background:#21314a;color:#dce7ff;border:1px solid #354d70}
+.clock{font-size:clamp(50px,9vw,78px);letter-spacing:-3.5px}.pill{background:#21314a;color:#dce7ff;border:1px solid #354d70}
 .item{background:#151f2d;border:1px solid #2a3b52;border-radius:14px;padding:14px}
 .item strong{font-size:14px;font-weight:720}.item small{color:#a5b3c7}
 .iconbtn{min-height:40px;border-radius:10px}
@@ -137,8 +134,7 @@ button:disabled{opacity:.5}
  .durationgrid .field label{font-size:11px}.field input,.field select,.field textarea{min-height:46px} .timer{padding:22px 16px}.clock{font-size:clamp(46px,12vw,62px)}
  .item{align-items:flex-start;gap:8px}.item-actions{flex-wrap:wrap;justify-content:flex-end}
  .more-drawer{width:min(88vw,360px)}
-}
-@media(max-width:380px){
+}@media(max-width:380px){
  .durationgrid{grid-template-columns:1fr 1fr}.durationgrid .field:last-child{grid-column:1/-1}
  .stats .label{font-size:8px}.nav button{min-width:105px}
 }
@@ -156,6 +152,10 @@ button:disabled{opacity:.5}
 .legend div{align-items:center}
 .legend div>span{min-width:0}
 .legend div>b{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Dá espaço para exibir horas e minutos no gráfico diário */
+#dailyBars .barline{grid-template-columns:minmax(48px,auto) minmax(35px,1fr) auto}
+#dailyBars .barline>b{white-space:nowrap;font-variant-numeric:tabular-nums}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="icon.svg?v=5" alt="Ritmo"></div><div><h1>Ritmo</h1><small>Seu progresso, no seu ritmo.</small></div></div><div class="top-actions"><span class="pill" id="todayLabel">PMPE • Estudos</span><button class="top-menu-btn" id="moreToggle" aria-label="Abrir menu" aria-expanded="false">⋮</button></div></header>
@@ -172,8 +172,7 @@ button:disabled{opacity:.5}
 <section class="view" id="questions"><div class="grid two"><article class="card"><h2>Registrar questões</h2><form id="questionForm"><div class="field"><label>Data</label><input type="date" id="qDate" required></div><div class="field"><label>Matéria</label><select id="qSubject"></select></div><div class="field"><label>Assunto</label><input id="qTopic" placeholder="Ex.: Concordância verbal" required></div><div class="formgrid"><div class="field"><label>Questões feitas</label><input type="number" id="qTotal" min="1" value="20" required></div><div class="field"><label>Questões erradas</label><input type="number" id="qWrong" min="0" value="5" required></div></div><p class="note">Os acertos e o percentual serão calculados automaticamente.</p><button class="btn full">Salvar questões</button></form></article><article class="card"><h2>Desempenho por assunto</h2><div id="topicStats" class="list"></div></article></div></section>
 <section class="view" id="performance">
 <div class="row" style="margin-bottom:12px"><h2 style="margin:0">Desempenho</h2><span class="pill">Questões e acertos</span></div>
-<div class="periods" id="performancePeriods"><button class="active" data-p="week">Semana</button><button data-p="day">Dia</button><button data-p="month">Mês</button><button data-p="year">Ano</button><button data-p="all">Tudo</button></div>
-<div class="grid stats"><article class="card"><div class="label">Aproveitamento</div><div class="big" id="perfAccuracy">—</div><div class="sub">percentual de acertos</div></article>
+<div class="periods" id="performancePeriods"><button class="active" data-p="week">Semana</button><button data-p="day">Dia</button><button data-p="month">Mês</button><button data-p="year">Ano</button><button data-p="all">Tudo</button></div><div class="grid stats"><article class="card"><div class="label">Aproveitamento</div><div class="big" id="perfAccuracy">—</div><div class="sub">percentual de acertos</div></article>
 <article class="card"><div class="label">Questões</div><div class="big" id="perfTotal">0</div><div class="sub">respondidas</div></article>
 <article class="card"><div class="label">Acertos</div><div class="big" id="perfHits">0</div><div class="sub">respostas corretas</div></article>
 <article class="card"><div class="label">Erros</div><div class="big" id="perfWrong">0</div><div class="sub">respostas incorretas</div></article></div>
@@ -207,8 +206,7 @@ function filtered(p){return{studies:db.studies.filter(x=>inPeriod(x.date,p)),que
 function totals(p){const f=filtered(p),minutes=f.studies.reduce((a,x)=>a+x.minutes,0),total=f.questions.reduce((a,x)=>a+x.total,0),wrong=f.questions.reduce((a,x)=>a+x.wrong,0);return{...f,minutes,total,wrong,hits:total-wrong,accuracy:total?Math.round((total-wrong)/total*100):0,days:new Set(f.studies.map(x=>x.date)).size}}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2300)}
 function setView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));render()}
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setView(b.dataset.view)});function closeMoreMenu(){$('moreMenu').classList.remove('open');$('drawerBackdrop').classList.add('hidden');$('moreToggle').setAttribute('aria-expanded','false')} $('moreToggle').addEventListener('click',()=>{const open=!$('moreMenu').classList.contains('open');$('moreMenu').classList.toggle('open',open);$('drawerBackdrop').classList.toggle('hidden',!open);$('moreToggle').setAttribute('aria-expanded',String(open))});$('drawerClose').addEventListener('click',closeMoreMenu);$('drawerBackdrop').addEventListener('click',closeMoreMenu);$('moreMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b){setView(b.dataset.view);closeMoreMenu()}});
-$('periods').addEventListener('change',e=>{period=e.target.value;render()});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setView(b.dataset.view)});function closeMoreMenu(){$('moreMenu').classList.remove('open');$('drawerBackdrop').classList.add('hidden');$('moreToggle').setAttribute('aria-expanded','false')} $('moreToggle').addEventListener('click',()=>{const open=!$('moreMenu').classList.contains('open');$('moreMenu').classList.toggle('open',open);$('drawerBackdrop').classList.toggle('hidden',!open);$('moreToggle').setAttribute('aria-expanded',String(open))});$('drawerClose').addEventListener('click',closeMoreMenu);$('drawerBackdrop').addEventListener('click',closeMoreMenu);$('moreMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b){setView(b.dataset.view);closeMoreMenu()}});$('periods').addEventListener('change',e=>{period=e.target.value;render()});
 $('reportPeriods').addEventListener('click',e=>{const b=e.target.closest('button[data-period]');if(!b)return;reportPeriod=b.dataset.period;document.querySelectorAll('#reportPeriods button').forEach(x=>x.classList.toggle('active',x===b));renderReports()});
 $('performancePeriods').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;performancePeriod=b.dataset.p;document.querySelectorAll('#performancePeriods button').forEach(x=>x.classList.toggle('active',x===b));renderPerformance()});
 $('historyFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-kind]');if(!b)return;historyKind=b.dataset.kind;document.querySelectorAll('#historyFilters button').forEach(x=>x.classList.toggle('active',x===b));renderHistory()});
@@ -216,7 +214,7 @@ function render(){renderOverview();renderTimer();renderTopics();renderHistory();
 function renderOverview(){const t=totals(period);$('statTime').textContent=minsText(t.minutes);$('statQuestions').textContent=t.total.toLocaleString('pt-BR');$('statAccuracy').textContent=t.total?t.accuracy+'%':'—';$('statHits').textContent=t.hits+' acertos • '+t.wrong+' erros';$('statDays').textContent=t.days;
 const by=SUBJECTS.map((s,i)=>({name:s,value:t.studies.filter(x=>x.subject===s).reduce((a,x)=>a+x.minutes,0),color:COLORS[i]})).filter(x=>x.value);let sum=by.reduce((a,x)=>a+x.value,0),deg=0,parts=[];by.forEach(x=>{let end=deg+(sum?x.value/sum*360:0);parts.push(x.color+' '+deg+'deg '+end+'deg');deg=end});$('donut').style.background=parts.length?'conic-gradient('+parts.join(',')+')':'#292d38';$('donutTotal').textContent=minsText(sum);$('legend').innerHTML=by.length?by.map(x=>'<div><span><i class="dot" style="background:'+x.color+'"></i>'+esc(x.name)+'</span><b>'+minsText(x.value)+'</b></div>').join(''):'<div class="empty">Sem estudos neste período.</div>';
 const qsum=t.total,hit=t.hits,wrong=t.wrong;$('qDonut').style.background=qsum?'conic-gradient(#00d66b 0 '+(hit/qsum*360)+'deg,#ff3030 '+(hit/qsum*360)+'deg 360deg)':'#292d38';$('qPct').textContent=qsum?t.accuracy+'%':'0%';$('qLegend').innerHTML='<div><span><i class="dot" style="background:#00d66b"></i>Acertos</span><b>'+hit+'</b></div><div><span><i class="dot" style="background:#ff3030"></i>Erros</span><b>'+wrong+'</b></div>';
-const days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let date=d.toLocaleDateString('en-CA');days.push({label:d.toLocaleDateString('pt-BR',{weekday:'short'}),value:db.studies.filter(x=>x.date===date).reduce((a,x)=>a+x.minutes,0)})}let max=Math.max(60,...days.map(x=>x.value));$('dailyBars').innerHTML=days.map(x=>'<div class="barline"><span>'+x.label+'</span><div class="track"><div class="fill" style="width:'+(x.value/max*100)+'%"></div></div><b>'+Math.round(x.value)+'m</b></div>').join('');
+const days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let date=d.toLocaleDateString('en-CA');days.push({label:d.toLocaleDateString('pt-BR',{weekday:'short'}),value:db.studies.filter(x=>x.date===date).reduce((a,x)=>a+x.minutes,0)})}let max=Math.max(60,...days.map(x=>x.value));$('dailyBars').innerHTML=days.map(x=>'<div class="barline"><span>'+x.label+'</span><div class="track"><div class="fill" style="width:'+(x.value/max*100)+'%"></div></div><b>'+minsText(x.value)+'</b></div>').join('');
 const weak=topicAggregates(t.questions).filter(x=>x.total).sort((a,b)=>a.accuracy-b.accuracy).slice(0,4);$('weakTopics').innerHTML=weak.length?weak.map(x=>'<div class="item"><div><strong>'+esc(x.topic)+'</strong><small>'+esc(x.subject)+' • '+x.wrong+' erros</small></div><b>'+x.accuracy+'%</b></div>').join(''):'<div class="empty">Registre questões para identificar pontos de atenção.</div>'}
 function performanceFiltered(){const now=new Date(),base=new Date(now.getFullYear(),now.getMonth(),now.getDate());let start=null,end=today();if(performancePeriod==='day')start=base;else if(performancePeriod==='week'){start=new Date(base);start.setDate(start.getDate()-6)}else if(performancePeriod==='month')start=new Date(now.getFullYear(),now.getMonth(),1);else if(performancePeriod==='year')start=new Date(now.getFullYear(),0,1);const iso=d=>d.toLocaleDateString('en-CA');return db.questions.filter(x=>!start||x.date>=iso(start)).filter(x=>x.date<=end)}
 function renderPerformance(){const qs=performanceFiltered(),total=qs.reduce((a,x)=>a+x.total,0),wrong=qs.reduce((a,x)=>a+x.wrong,0),hits=total-wrong,accuracy=total?Math.round(hits/total*100):0;$('perfAccuracy').textContent=total?accuracy+'%':'—';$('perfTotal').textContent=total.toLocaleString('pt-BR');$('perfHits').textContent=hits.toLocaleString('pt-BR');$('perfWrong').textContent=wrong.toLocaleString('pt-BR');$('performanceSubjects').innerHTML=SUBJECTS.map((name,i)=>{const arr=qs.filter(x=>x.subject===name),n=arr.reduce((a,x)=>a+x.total,0),w=arr.reduce((a,x)=>a+x.wrong,0),h=n-w,p=n?Math.round(h/n*100):0;return'<div class="item"><div style="flex:1;min-width:0"><strong><i class="dot" style="background:'+COLORS[i]+'"></i>'+esc(name)+'</strong><small>'+n+' questões · '+h+' acertos · '+w+' erros</small><div class="track" style="margin-top:8px"><div class="fill" style="width:'+p+'%;background:'+COLORS[i]+'"></div></div></div><b>'+ (n?p+'%':'—')+'</b></div>'}).join('');
@@ -242,8 +240,7 @@ if('serviceWorker'in navigator){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(refreshing)return;
     refreshing=true;    window.location.reload();
-  });
-  window.addEventListener('load',async()=>{
+  });  window.addEventListener('load',async()=>{
     try{
       const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
       const check=()=>registration.update().catch(()=>{});
