@@ -162,11 +162,66 @@ button:disabled{opacity:.5}
 .contest-status{font-size:11px;font-weight:750;padding:6px 9px;border-radius:20px;white-space:nowrap}
 .contest-status.active{background:#173b32;color:#75e0b4;border:1px solid #28634f}
 .contest-status.planned{background:#3a3020;color:#f2cd83;border:1px solid #68512c}
+
+/* Acesso local por perfil — sem servidor ou conta online */
+#profileGate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:auto;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,rgba(66,100,170,.22),transparent 55%),#090c12}
+#profileGate.hidden{display:none}
+.auth-shell{width:min(100%,440px);margin:auto}
+.auth-brand{display:flex;align-items:center;gap:13px;margin-bottom:26px}
+.auth-brand .logo{width:58px;height:58px}
+.auth-brand h1{font-size:29px;margin:0;letter-spacing:-1.2px}
+.auth-brand p{color:var(--muted);margin:2px 0 0;font-size:13px}
+.auth-card{padding:24px;background:linear-gradient(155deg,#151f2e,#101722);border:1px solid #30415a;border-radius:22px;box-shadow:0 20px 60px #0005}
+.auth-card h2{font-size:22px;margin:0 0 7px}
+.auth-intro{font-size:13px;color:var(--muted);margin:0 0 21px;line-height:1.5}
+.auth-tabs{display:flex;gap:7px;margin-bottom:18px}
+.auth-tabs button{flex:1;min-height:42px;border-radius:11px;background:#111925;color:#aab8cc;border:1px solid #2b3b52;font-weight:700}
+.auth-tabs button.active{background:#dce7ff;color:#111a2b;border-color:#dce7ff}
+.auth-card .field{margin-bottom:14px}
+.auth-card .field input,.auth-card .field select{min-height:49px}
+.auth-foot{font-size:11px;line-height:1.5;color:#91a0b5;text-align:center;margin:17px 0 0}
+.auth-error{font-size:12px;color:#ff9aa5;min-height:18px;margin:-3px 0 10px}
+.auth-profile-hint{padding:11px 12px;background:#1b293b;border:1px solid #30445f;border-radius:12px;color:#c1cde0;font-size:12px;line-height:1.45;margin-bottom:15px}
+@media(max-width:420px){.auth-card{padding:20px}.auth-brand{margin-bottom:20px}}
 </style></head>
-<body><main class="app">
+<body>
+<div id="profileGate">
+ <div class="auth-shell">
+  <div class="auth-brand"><div class="logo"><img src="icon.svg?v=5" alt="Ritmo"></div><div><h1>Ritmo</h1><p>Seu progresso, no seu ritmo.</p></div></div>
+  <section class="auth-card">
+   <h2 id="authTitle">Bem-vindo ao Ritmo</h2>
+   <p class="auth-intro" id="authIntro">Crie seu perfil local e organize sua preparação para o concurso.</p>
+   <div class="auth-tabs"><button type="button" id="showLoginTab">Entrar</button><button type="button" id="showCreateTab">Criar perfil</button></div>
+   <form id="localLoginForm" class="hidden">
+    <div class="field"><label for="loginProfile">Perfil</label><select id="loginProfile" required></select></div>
+    <div class="field"><label for="loginPin">PIN de acesso</label><input id="loginPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Digite seu PIN" required autocomplete="current-password"></div>
+    <div class="auth-error" id="loginError"></div>
+    <button class="btn full" type="submit">Entrar no Ritmo</button>
+    <p class="auth-foot">Esqueceu o PIN? Como o perfil é local e não existe conta online, será necessário recuperar os dados por um backup.</p>
+   </form>
+   <form id="localCreateForm" class="hidden">
+    <div class="field"><label for="newProfileName">Como podemos chamar você?</label><input id="newProfileName" maxlength="32" placeholder="Seu nome" autocomplete="name" required></div>
+    <div class="field"><label for="newProfileContest">Qual concurso você vai estudar?</label><select id="newProfileContest" required>
+      <option value="pmpe_soldado">PMPE • Soldado 2026</option>
+      <option value="pmal_soldado">PMAL • Soldado 2026</option>
+      <option value="pmpb_cfo">PMPB • Oficial (CFO 2027)</option>
+      <option value="pmpb_soldado">PMPB • Soldado (previsto)</option>
+      <option value="other">Outro concurso</option>
+     </select></div>
+    <div class="auth-profile-hint" id="contestHint">Seu perfil terá matérias organizadas para o concurso escolhido. Você poderá criar outros perfis depois.</div>
+    <div class="field"><label for="newProfilePin">Crie um PIN de 4 a 8 números</label><input id="newProfilePin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Crie seu PIN" required autocomplete="new-password"></div>
+    <div class="field"><label for="confirmProfilePin">Confirme seu PIN</label><input id="confirmProfilePin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Repita seu PIN" required autocomplete="new-password"></div>
+    <div class="auth-error" id="createError"></div>
+    <button class="btn full" type="submit">Criar meu perfil</button>
+   </form>
+  </section>
+  <p class="auth-foot">Seus perfis e estudos ficam armazenados neste dispositivo. Não há cadastro online nem sincronização automática entre aparelhos.</p>
+ </div>
+</div>
+<main class="app">
 <header class="top"><div class="brand"><div class="logo"><img src="icon.svg?v=5" alt="Ritmo"></div><div><h1>Ritmo</h1><small>Seu progresso, no seu ritmo.</small></div></div><div class="top-actions"><span class="pill" id="todayLabel">PMPE • Estudos</span><button class="top-menu-btn" id="moreToggle" aria-label="Abrir menu" aria-expanded="false">⋮</button></div></header>
 <section class="quote"><p>“A aprovação não acontece por acaso. Ela é construída em cada hora de estudo, em cada questão e em cada dia em que você decide não desistir.”</p><small>Um dia de cada vez. Continue.</small></section>
-<nav class="nav" id="nav"><div class="nav-main"><button class="active" data-view="overview">Visão geral</button><button data-view="timer">Cronômetro</button><button data-view="manual">Adicionar estudo</button><button data-view="questions">Questões</button></div></nav><div class="drawer-backdrop hidden" id="drawerBackdrop"></div><aside class="more-drawer" id="moreMenu" aria-label="Mais opções"><div class="drawer-head"><div><strong>Mais opções</strong><small>Outras áreas do Ritmo</small></div><button id="drawerClose" aria-label="Fechar menu">×</button></div><button data-view="performance"><span>Desempenho</span><small>Acertos e evolução</small></button><button data-view="history"><span>Histórico</span><small>Seus registros</small></button><button data-view="reports"><span>Relatórios</span><small>Resumo dos estudos</small></button><button data-view="contests"><span>Concursos</span><small>Editais e oportunidades</small></button></aside>
+<nav class="nav" id="nav"><div class="nav-main"><button class="active" data-view="overview">Visão geral</button><button data-view="timer">Cronômetro</button><button data-view="manual">Adicionar estudo</button><button data-view="questions">Questões</button></div></nav><div class="drawer-backdrop hidden" id="drawerBackdrop"></div><aside class="more-drawer" id="moreMenu" aria-label="Mais opções"><div class="drawer-head"><div><strong>Mais opções</strong><small>Outras áreas do Ritmo</small></div><button id="drawerClose" aria-label="Fechar menu">×</button></div><button data-view="performance"><span>Desempenho</span><small>Acertos e evolução</small></button><button data-view="history"><span>Histórico</span><small>Seus registros</small></button><button data-view="reports"><span>Relatórios</span><small>Resumo dos estudos</small></button><button data-view="contests"><span>Concursos</span><small>Editais e oportunidades</small></button><button type="button" id="switchProfileBtn"><span>Trocar perfil</span><small>Entrar ou adicionar outro perfil</small></button></aside>
 <section class="view active" id="overview">
 <select class="period-select" id="periods" aria-label="Filtrar período"><option value="today">Hoje</option><option value="week">Esta semana</option><option value="month">Este mês</option><option value="all">Todo o período</option></select>
 <div class="grid stats"><article class="card"><div class="label">Tempo estudado</div><div class="big" id="statTime">0h 00m</div><div class="sub">no período selecionado</div></article><article class="card"><div class="label">Questões feitas</div><div class="big" id="statQuestions">0</div><div class="sub">questões resolvidas</div></article><article class="card"><div class="label">Aproveitamento</div><div class="big" id="statAccuracy">—</div><div class="sub" id="statHits">0 acertos</div></article><article class="card"><div class="label">Dias estudados</div><div class="big" id="statDays">0</div><div class="sub">dias com registro</div></article></div>
@@ -190,13 +245,39 @@ button:disabled{opacity:.5}
 <section class="view" id="reports"><div class="periods" id="reportPeriods"><button class="active" data-period="all">Todo o período</button><button data-period="month">Mês</button><button data-period="year">Ano</button></div><div class="grid two"><article class="card"><h2>Horas por matéria</h2><div class="barlist" id="subjectBars"></div></article><article class="card"><h2>Acertos por matéria</h2><div class="barlist" id="subjectAccuracy"></div></article></div><article class="card section-title"><h2>Desempenho por assunto</h2><div class="list" id="reportTopics"></div></article><article class="card section-title"><h2>Backup dos seus dados</h2><p class="note">Exporte uma cópia para guardar seus registros ou importe um backup anterior neste dispositivo.</p><div class="actions"><button class="btn secondary" id="exportBtn">Exportar backup</button><label class="btn secondary" for="importFile">Importar backup</label><input class="hidden" type="file" id="importFile" accept="application/json"></div></article></section>
 </main><div class="bottom"><span>Ritmo • Seus dados ficam salvos neste dispositivo</span></div><div id="toast" class="toast hidden"></div>
 <script>
-const SUBJECTS=['Língua Portuguesa','História de Pernambuco','Raciocínio Lógico','Informática','Direito Constitucional','Direitos Humanos e Legislação'];
+const SUBJECTS_BY_CONTEST={
+ pmpe_soldado:['Língua Portuguesa','História de Pernambuco','Raciocínio Lógico','Informática','Direito Constitucional','Direitos Humanos e Legislação'],
+ pmal_soldado:['Língua Portuguesa','Matemática','Noções de Informática','Conhecimentos do Estado de Alagoas','Legislação da PMAL','Noções de Direito Administrativo','Noções de Direito Constitucional','Noções de Direitos Humanos','Noções de Direito Penal','Noções de Direito Penal Militar','Noções de Direito Processual Penal','Noções de Direito Processual Penal Militar'],
+ pmpb_cfo:['Linguagens e Códigos','Matemática','Ciências Humanas','Ciências da Natureza','Redação'],
+ pmpb_soldado:['Matérias a definir pelo edital'],
+ other:['Língua Portuguesa','Raciocínio Lógico','Informática','Direito Constitucional','Direito Administrativo','Conhecimentos Específicos']
+};
+let SUBJECTS=SUBJECTS_BY_CONTEST.pmpe_soldado;
 const COLORS=['#2563ff','#00d66b','#ffb000','#a855f7','#ff3030','#00b8ff'];
 const $=id=>document.getElementById(id),today=()=>new Date().toLocaleDateString('en-CA');
+const PROFILE_LIST_KEY='ritmo-local-profiles',ACTIVE_PROFILE_KEY='ritmo-active-profile';
+function emptyDb(){return{studies:[],questions:[],timer:null}}
+function readProfiles(){try{const x=JSON.parse(localStorage.getItem(PROFILE_LIST_KEY)||'[]');return Array.isArray(x)?x:[]}catch{return[]}}
+let profiles=readProfiles(),activeProfile=profiles.find(p=>p.id===localStorage.getItem(ACTIVE_PROFILE_KEY))||null;
 let db=load(),period='today',reportPeriod='all',historyKind='all',performancePeriod='week',tick=null;
-function load(){try{return JSON.parse(localStorage.getItem('ritmo-db'))||{studies:[],questions:[],timer:null}}catch{return{studies:[],questions:[],timer:null}}}
-function save(){localStorage.setItem('ritmo-db',JSON.stringify(db))}
+function load(){try{const key=activeProfile?'ritmo-db-'+activeProfile.id:null;const raw=key?localStorage.getItem(key):null;return raw?JSON.parse(raw):emptyDb()}catch{return emptyDb()}}
+function save(){if(activeProfile)localStorage.setItem('ritmo-db-'+activeProfile.id,JSON.stringify(db))}
 function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()}
+function subjectsFor(profile){return SUBJECTS_BY_CONTEST[profile?.contest]||SUBJECTS_BY_CONTEST.other}
+function refreshSubjectSelects(){['timerSubject','studySubject','qSubject'].forEach(id=>{const el=$(id),old=el.value;el.innerHTML=SUBJECTS.map(s=>'<option>'+esc(s)+'</option>').join('');if(SUBJECTS.includes(old))el.value=old})}
+function updateProfileHeader(){const short={pmpe_soldado:'PMPE',pmal_soldado:'PMAL',pmpb_cfo:'PMPB CFO',pmpb_soldado:'PMPB',other:'Concursos'}[activeProfile?.contest]||'Ritmo';$('todayLabel').textContent=activeProfile?activeProfile.name+' • '+short:'Ritmo'}
+function setActiveProfile(profile){activeProfile=profile;localStorage.setItem(ACTIVE_PROFILE_KEY,profile.id);db=load();SUBJECTS=subjectsFor(profile);refreshSubjectSelects();updateProfileHeader();$('profileGate').classList.add('hidden');if(db.timer&&!db.timer.paused&&!tick)tick=setInterval(renderTimer,1000);render()}
+async function hashPin(pin,id){if(!crypto.subtle)throw new Error('Este navegador não oferece armazenamento seguro para o PIN. Atualize o navegador e tente novamente.');const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+':'+pin));return Array.from(new Uint8Array(bytes)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function populateProfilePicker(){const el=$('loginProfile');el.innerHTML=profiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' — '+esc(({pmpe_soldado:'PMPE',pmal_soldado:'PMAL',pmpb_cfo:'PMPB CFO',pmpb_soldado:'PMPB Soldado',other:'Outro'})[p.contest]||'Concurso')+'</option>').join('');$('showLoginTab').classList.toggle('hidden',!profiles.length);$('localLoginForm').classList.toggle('hidden',!profiles.length)}
+function showGate(mode){$('profileGate').classList.remove('hidden');populateProfilePicker();const create=mode==='create'||!profiles.length;$('localCreateForm').classList.toggle('hidden',!create);$('localLoginForm').classList.toggle('hidden',create||!profiles.length);$('showCreateTab').classList.toggle('active',create);$('showLoginTab').classList.toggle('active',!create);$('authTitle').textContent=create?(profiles.length?'Adicionar perfil':'Bem-vindo ao Ritmo'):'Acesse seu perfil';$('authIntro').textContent=create?'Crie um perfil local e escolha o concurso que deseja estudar.':'Entre no perfil salvo neste dispositivo para continuar seus estudos.';$('loginError').textContent='';$('createError').textContent=''}
+function persistProfiles(){localStorage.setItem(PROFILE_LIST_KEY,JSON.stringify(profiles))}
+$('showLoginTab').addEventListener('click',()=>showGate('login'));
+$('showCreateTab').addEventListener('click',()=>showGate('create'));
+$('newProfileContest').addEventListener('change',e=>{const hints={pmpe_soldado:'PMPE Soldado: 6 disciplinas do edital AOCP.',pmal_soldado:'PMAL Soldado: matérias organizadas conforme o edital Cebraspe. Confira eventuais suspensões e retificações.',pmpb_cfo:'PMPB CFO 2027: preparação organizada pelas áreas do ENEM 2026.',pmpb_soldado:'PMPB Soldado: concurso previsto; matérias serão ajustadas quando sair o edital.',other:'Perfil genérico: você poderá usar matérias gerais e personalizar depois.'};$('contestHint').textContent=hints[e.target.value]||''});
+$('localCreateForm').addEventListener('submit',async e=>{e.preventDefault();const name=$('newProfileName').value.trim(),contest=$('newProfileContest').value,pin=$('newProfilePin').value,confirmPin=$('confirmProfilePin').value;if(!name)return;$('createError').textContent='';if(!/^\d{4,8}$/.test(pin))return $('createError').textContent='Use um PIN de 4 a 8 números.';if(pin!==confirmPin)return $('createError').textContent='Os PINs não coincidem.';try{const id=uid(),profile={id,name,contest,pinHash:await hashPin(pin,id),createdAt:new Date().toISOString()};profiles.push(profile);persistProfiles();const legacy=localStorage.getItem('ritmo-db');const initial=profiles.length===1&&legacy?JSON.parse(legacy):emptyDb();localStorage.setItem('ritmo-db-'+id,JSON.stringify(initial));$('localCreateForm').reset();setActiveProfile(profile);toast('Perfil criado com sucesso!')}catch(err){$('createError').textContent=err.message||'Não foi possível criar o perfil.'}});
+$('localLoginForm').addEventListener('submit',async e=>{e.preventDefault();const profile=profiles.find(p=>p.id===$('loginProfile').value),pin=$('loginPin').value;if(!profile)return $('loginError').textContent='Selecione um perfil.';try{const hash=await hashPin(pin,profile.id);if(hash!==profile.pinHash)return $('loginError').textContent='PIN incorreto. Tente novamente.';$('loginPin').value='';setActiveProfile(profile)}catch(err){$('loginError').textContent=err.message||'Não foi possível entrar.'}});
+function openProfileGate(){closeMoreMenu();showGate('login')}
+
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function minsText(m){const totalSeconds=Math.max(0,Math.round(Number(m||0)*60));const h=Math.floor(totalSeconds/3600),min=Math.floor(totalSeconds%3600/60),sec=totalSeconds%60;return h+'h '+String(min).padStart(2,'0')+'m'+(sec?' '+String(sec).padStart(2,'0')+'s':'')}
 function fillSelect(id){$(id).innerHTML=SUBJECTS.map(s=>'<option>'+s+'</option>').join('')}
@@ -212,7 +293,7 @@ function filtered(p){return{studies:db.studies.filter(x=>inPeriod(x.date,p)),que
 function totals(p){const f=filtered(p),minutes=f.studies.reduce((a,x)=>a+x.minutes,0),total=f.questions.reduce((a,x)=>a+x.total,0),wrong=f.questions.reduce((a,x)=>a+x.wrong,0);return{...f,minutes,total,wrong,hits:total-wrong,accuracy:total?Math.round((total-wrong)/total*100):0,days:new Set(f.studies.map(x=>x.date)).size}}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2300)}
 function setView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));render()}
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setView(b.dataset.view)});function closeMoreMenu(){$('moreMenu').classList.remove('open');$('drawerBackdrop').classList.add('hidden');$('moreToggle').setAttribute('aria-expanded','false')} $('moreToggle').addEventListener('click',()=>{const open=!$('moreMenu').classList.contains('open');$('moreMenu').classList.toggle('open',open);$('drawerBackdrop').classList.toggle('hidden',!open);$('moreToggle').setAttribute('aria-expanded',String(open))});$('drawerClose').addEventListener('click',closeMoreMenu);$('drawerBackdrop').addEventListener('click',closeMoreMenu);$('moreMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b){setView(b.dataset.view);closeMoreMenu()}});$('periods').addEventListener('change',e=>{period=e.target.value;render()});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setView(b.dataset.view)});function closeMoreMenu(){$('moreMenu').classList.remove('open');$('drawerBackdrop').classList.add('hidden');$('moreToggle').setAttribute('aria-expanded','false')} $('moreToggle').addEventListener('click',()=>{const open=!$('moreMenu').classList.contains('open');$('moreMenu').classList.toggle('open',open);$('drawerBackdrop').classList.toggle('hidden',!open);$('moreToggle').setAttribute('aria-expanded',String(open))});$('drawerClose').addEventListener('click',closeMoreMenu);$('drawerBackdrop').addEventListener('click',closeMoreMenu);$('moreMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b){setView(b.dataset.view);closeMoreMenu()}});$('switchProfileBtn').addEventListener('click',openProfileGate);$('periods').addEventListener('change',e=>{period=e.target.value;render()});
 $('reportPeriods').addEventListener('click',e=>{const b=e.target.closest('button[data-period]');if(!b)return;reportPeriod=b.dataset.period;document.querySelectorAll('#reportPeriods button').forEach(x=>x.classList.toggle('active',x===b));renderReports()});
 $('performancePeriods').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;performancePeriod=b.dataset.p;document.querySelectorAll('#performancePeriods button').forEach(x=>x.classList.toggle('active',x===b));renderPerformance()});
 $('historyFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-kind]');if(!b)return;historyKind=b.dataset.kind;document.querySelectorAll('#historyFilters button').forEach(x=>x.classList.toggle('active',x===b));renderHistory()});
@@ -239,7 +320,7 @@ $('timerFinish').onclick=()=>{let m=Math.max(1,Math.round(timerElapsed()/60));db
 $('historyList').addEventListener('click',e=>{let del=e.target.closest('[data-delete]'),edit=e.target.closest('[data-edit]');if(del){let arr=del.dataset.kind==='study'?db.studies:db.questions;let i=arr.findIndex(x=>x.id===del.dataset.delete);if(i>=0&&confirm('Excluir este registro?')){arr.splice(i,1);save();render()}}if(edit){let arr=edit.dataset.kind==='study'?db.studies:db.questions,x=arr.find(y=>y.id===edit.dataset.edit);if(!x)return;let date=prompt('Data (AAAA-MM-DD)',x.date);if(date===null)return;let topic=prompt('Assunto',x.topic);if(topic===null)return;x.date=date;x.topic=topic;if(x.kind==='question'||edit.dataset.kind==='question'){let total=prompt('Total de questões',x.total);if(total===null)return;let wrong=prompt('Quantidade de erros',x.wrong);if(wrong===null)return;x.total=Number(total);x.wrong=Number(wrong)}else{let m=prompt('Tempo em minutos',x.minutes);if(m===null)return;x.minutes=Number(m)}save();render();toast('Registro atualizado')}})
 $('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ritmo-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
 $('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.studies)||!Array.isArray(x.questions))throw Error();if(confirm('Substituir os dados atuais pelo backup?')){db={studies:x.studies,questions:x.questions,timer:x.timer||null};save();render();toast('Backup importado!')}}catch{toast('Arquivo de backup inválido.')}e.target.value=''};
-if(db.timer&&!db.timer.paused)tick=setInterval(renderTimer,1000);
+if(activeProfile){SUBJECTS=subjectsFor(activeProfile);refreshSubjectSelects();updateProfileHeader();if(db.timer&&!db.timer.paused)tick=setInterval(renderTimer,1000)}else{showGate('create')}
 if('serviceWorker'in navigator){
   let refreshing=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
@@ -257,5 +338,5 @@ if('serviceWorker'in navigator){
     }catch(error){console.warn('Atualização do app indisponível:',error)}
   });
 }
-render();
+if(activeProfile)render();
 </script></body></html>
